@@ -146,8 +146,18 @@ button{font:inherit;cursor:pointer;border:0}
 .foto .desc{position:absolute;inset:auto 0 0 0;max-height:100%;overflow:auto;background:rgba(246,233,214,.96);color:#3E2418;padding:14px 14px 16px;font-size:clamp(13px,1.4vw,15px);line-height:1.45;transform:translateY(100%);transition:transform .45s cubic-bezier(.3,.8,.3,1)}
 .foto .desc p{margin:0}
 .foto.ver .desc{transform:none}.foto.ver .toca{opacity:0}
-.recuerdo{display:none;max-width:520px;margin:14px auto 0;background:var(--beige);color:#3E2418;border-radius:16px;padding:14px 16px;font-size:16px;line-height:1.5;animation:aparecer .4s ease-out}
-@media(max-width:600px){.foto .toca{display:none}.foto .desc{display:none}.recuerdo.vis{display:block}}
+.foto .desc{display:none}
+.ficha{position:fixed;inset:0;z-index:85;background:rgba(16,6,14,.88);display:none;place-items:center;padding:20px}
+.ficha.abierta{display:grid;animation:aparecer .35s ease-out}
+.ficha-in{position:relative;width:min(860px,100%);max-height:calc(100svh - 40px);overflow:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:#F6E9D6;color:#3E2418;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.6);border:3px solid var(--mostaza)}
+.ficha-in img{width:100%;height:100%;max-height:70svh;object-fit:cover;display:block;border-radius:19px 0 0 19px}
+.ficha-txt{padding:34px 30px 26px;display:flex;flex-direction:column;justify-content:center}
+.ficha-t{padding-right:40px;font-family:"Great Vibes","Cormorant Garamond",cursive;font-size:clamp(34px,4.5vw,46px);color:#8C2F5A;line-height:1.05;margin:0 0 14px}
+.ficha-d{font-size:clamp(18px,2vw,21px);line-height:1.6;margin:0}
+.ficha-nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px}
+.ficha-nav button{background:var(--mostaza);color:#2A1206;border-radius:999px;padding:10px 18px;min-height:44px;font-size:15px}
+.ficha-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;background:#2A1426;color:#F6E9D6;font-size:26px;line-height:1;z-index:2}
+@media(max-width:640px){.ficha-in{grid-template-columns:1fr}.ficha-in img{max-height:42svh;border-radius:19px 19px 0 0}.ficha-txt{padding:22px 20px 20px}.foto .toca{font-size:12px;padding:2px 8px}}
 @media(max-width:600px){.escena{height:250px}}
 .controles{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:10px}
 .controles button{width:46px;height:46px;border-radius:50%;background:var(--mostaza);color:#2A1206;font-size:20px}
@@ -176,7 +186,7 @@ button{font:inherit;cursor:pointer;border:0}
     <p class="sub">Arrastra la rueda con el mouse o el dedo, usa las flechas o deja que gire sola. Toca la foto del frente para leer el recuerdo.</p>
     <div class="escena" id="escena"><div class="anillo" id="anillo"></div></div>
     <div class="controles"><button id="ant" aria-label="Foto anterior">‹</button><span id="pie-foto" class="cursiva"></span><button id="sig" aria-label="Foto siguiente">›</button></div>
-    <p class="recuerdo" id="recuerdo" aria-live="polite"></p>
+    <div class="ficha" id="ficha" role="dialog" aria-modal="true" aria-labelledby="ficha-t"><div class="ficha-in"><button class="ficha-x" id="ficha-x" aria-label="Cerrar">×</button><img id="ficha-img" alt=""><div class="ficha-txt"><p class="ficha-t" id="ficha-t"></p><p class="ficha-d" id="ficha-d"></p><div class="ficha-nav"><button id="ficha-ant">‹ Anterior</button><button id="ficha-sig">Siguiente ›</button></div></div></div></div>
     <div class="mas"><h3>MÁS FOTOS Y <span class="cursiva">videos</span></h3><div class="mosaico" id="mosaico"></div></div>
     <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Foto ampliada"><button class="v-cerrar" id="v-cerrar" aria-label="Cerrar">×</button><button class="v-ant" id="v-ant" aria-label="Foto anterior">‹</button><img id="v-img" alt=""><button class="v-sig" id="v-sig" aria-label="Foto siguiente">›</button></div>
   </div>
@@ -319,14 +329,21 @@ anillo.innerHTML=Array.from({length:M},(_,i)=>fotos[i%N]).map((f,i)=>`<div class
 let paso=0,auto;
 let ancho=160;
 const frente=()=>(((Math.round(paso))%M)+M)%M;
-const cerrarDesc=()=>{anillo.querySelectorAll('.foto.ver').forEach(el=>el.classList.remove('ver'));$('#recuerdo').classList.remove('vis')};
+const cerrarDesc=()=>{};
+const ficha=$('#ficha');let fichaI=0;
+const mostrarFicha=i=>{fichaI=(i%N+N)%N;const f=fotos[fichaI];$('#ficha-img').src=f.src;$('#ficha-img').alt=f.t;$('#ficha-t').textContent=f.t;$('#ficha-d').textContent=f.d};
+const abrirFicha=i=>{mostrarFicha(i);ficha.classList.add('abierta');clearInterval(auto);$('#ficha-x').focus()};
+const cerrarFicha=()=>{ficha.classList.remove('abierta');reiniciar()};
+$('#ficha-x').onclick=cerrarFicha;ficha.addEventListener('click',e=>{if(e.target===ficha)cerrarFicha()});
+$('#ficha-ant').onclick=()=>{mostrarFicha(fichaI-1);paso-=1;colocar()};$('#ficha-sig').onclick=()=>{mostrarFicha(fichaI+1);paso+=1;colocar()};
+document.addEventListener('keydown',e=>{if(!ficha.classList.contains('abierta'))return;if(e.key==='Escape')cerrarFicha();if(e.key==='ArrowLeft')$('#ficha-ant').click();if(e.key==='ArrowRight')$('#ficha-sig').click();e.stopImmediatePropagation()},true);
 const colocar=()=>{const cw=$('#escena').clientWidth;const w=cw<600?Math.min(130,cw*.32):Math.min(200,Math.max(120,cw*.17));ancho=w;const r=w*.58/Math.sin(Math.PI/M);anillo.style.setProperty('--w',w+'px');[...anillo.children].forEach((el,i)=>{let rel=((i-paso)%M+M)%M;if(rel>M/2)rel-=M;const a=Math.abs(rel)*PASO;el.style.transform=`rotateY(${i*PASO}deg) translateZ(${-r}px)`;el.style.opacity=a>PASO*2.6?0:a>PASO*1.5?.8:1;el.style.visibility=a>PASO*2.9?'hidden':''});anillo.style.transform=`translateZ(${r}px) rotateY(${-paso*PASO}deg)`;$('#pie-foto').textContent=fotos[frente()%N].t};
 const esc3=$('#escena');let arr=null;
 esc3.addEventListener('pointerdown',e=>{arr={x:e.clientX,p:paso,mov:false};esc3.setPointerCapture(e.pointerId);anillo.style.transition='none';clearInterval(auto)});
 esc3.addEventListener('pointermove',e=>{if(!arr)return;const dx=e.clientX-arr.x;if(Math.abs(dx)>6&&!arr.mov){arr.mov=true;esc3.classList.add('arrastrando');cerrarDesc()}if(arr.mov){paso=arr.p-dx/(ancho*1.25);colocar()}});
 const soltar=e=>{if(!arr)return;const tap=!arr.mov;arr=null;anillo.style.transition='';esc3.classList.remove('arrastrando');
  if(tap&&e&&e.type==='pointerup'){const b=esc3.getBoundingClientRect(),x=e.clientX-(b.left+b.width/2);
-  if(Math.abs(x)<ancho*.55){const el=anillo.children[frente()];const ver=!el.classList.contains('ver');cerrarDesc();el.classList.toggle('ver',ver);if(ver){$('#recuerdo').textContent=fotos[frente()%N].d;$('#recuerdo').classList.add('vis');clearInterval(auto);return}}
+  if(Math.abs(x)<ancho*.55){paso=Math.round(paso);colocar();abrirFicha(frente()%N);return}
   else{cerrarDesc();paso+=x<0?1:-1}}
  paso=Math.round(paso);colocar();reiniciar()};
 esc3.addEventListener('pointerup',soltar);esc3.addEventListener('pointercancel',soltar);
