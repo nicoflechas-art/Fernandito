@@ -232,7 +232,7 @@ button{font:inherit;cursor:pointer;border:0}
 .chips span{background:rgba(247,197,72,.16);border:1px solid rgba(247,197,72,.5);color:var(--amarillo);border-radius:999px;padding:7px 14px;font-size:16px}
 .maca{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:12px}
 .maca button{all:unset;cursor:zoom-in;display:block}
-.maca img{width:96px;height:96px;object-fit:cover;border-radius:50%;border:3px solid var(--amarillo);display:block}
+.maca img{width:96px;height:96px;object-fit:cover;object-position:30% 45%;border-radius:50%;border:3px solid var(--amarillo);display:block}
 .maca b{display:block;font-family:"Great Vibes","Cormorant Garamond",cursive;font-weight:400;font-size:32px;color:var(--amarillo);line-height:1}
 .maca small{color:var(--suave);font-size:14px}
 @media(max-width:900px){.gustos{grid-template-columns:repeat(2,minmax(0,1fr))}.gusto,.gusto.ancho{grid-column:span 1}.gusto.ancho{grid-column:1/-1}}
@@ -429,14 +429,14 @@ const series=[
  {t:'Shameless',img:'https://image.tmdb.org/t/p/w500/Yi3WVT6hOkPahOwwvmLmif1jhs.jpg'},
  {t:'The Body (El cuerpo)',img:'https://image.tmdb.org/t/p/w500/gmuXlkAxFTgy3TpWFf5cJ7Xw05c.jpg'},
  {t:'El cuento de la criada',img:'https://image.tmdb.org/t/p/w500/kAHyUzUkFv8xgJARoWEdiz9LgeY.jpg'}];
-const gatoImg='https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Cat03.jpg/960px-Cat03.jpg';
+const gatoImg='macarena.jpg';
 const carteles=l=>`<div class="carteles">${l.map(x=>`<button class="cartel" data-img="${esc(x.img)}" data-t="${esc(x.t)}" aria-label="Ver carátula de ${esc(x.t)}"><div class="marco-c"><img src="${esc(x.img)}" alt="Carátula de ${esc(x.t)}" loading="lazy" referrerpolicy="no-referrer"></div><span>${esc(x.t)}</span></button>`).join('')}</div>`;
 const lista=l=>`<ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
 $('#lista-gustos').innerHTML=[
  `<article class="gusto ancho">${ico('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14"/>','#F7C548')}<h3>Películas</h3>${carteles(peliculas)}</article>`,
  `<article class="gusto ancho">${ico('<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 21h8M9 2l3 4 3-4"/>','#F2A33A')}<h3>Series</h3>${carteles(series)}</article>`,
  `<article class="gusto">${ico('<path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>','#C98FD0')}<h3>Lugares</h3>${lista(['Nocaima','El mar','El bosque'])}</article>`,
- `<article class="gusto">${ico('<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>','#4FB3B0')}<h3>Cosas que ama</h3><div class="maca"><button class="cartel-gato" data-img="${gatoImg}" data-t="Macarena" aria-label="Ver foto de Macarena"><img src="${gatoImg}" alt="Un gato, en honor a Macarena" referrerpolicy="no-referrer"></button><div><b>Macarena</b><small>su gata, la reina de la casa</small></div></div>${lista(['Libertad','Fiesta'])}</article>`,
+ `<article class="gusto">${ico('<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>','#4FB3B0')}<h3>Cosas que ama</h3><div class="maca"><button class="cartel-gato" data-img="${gatoImg}" data-t="Macarena" aria-label="Ver foto de Macarena"><img src="${gatoImg}" alt="Macarena, la gata de Sara" referrerpolicy="no-referrer"></button><div><b>Macarena</b><small>su gata, la reina de la casa</small></div></div>${lista(['Libertad','Fiesta'])}</article>`,
  `<article class="gusto">${ico('<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>','#F3E3C6')}<h3>Su vibe</h3><div class="chips">${['El amarillo','Hippie aesthetic','El alma de la fiesta','Caótica','Graciosa'].map(x=>`<span>${esc(x)}</span>`).join('')}</div></article>`].join('');
 $('#lista-gustos').querySelectorAll('.cartel img').forEach(im=>im.onerror=()=>sinImg(im,im.closest('.cartel').dataset.t));
 const vc=$('#visor-c');const abrirCartel=(src,t)=>{$('#vc-img').src=src;$('#vc-img').alt=t;$('#vc-t').textContent=t;vc.classList.add('abierto');$('#vc-cerrar').focus()};
