@@ -100,7 +100,7 @@ button{font:inherit;cursor:pointer;border:0}
 .caja h2{font-size:clamp(34px,5vw,52px);margin-bottom:6px}
 .caja h2 .cursiva{color:var(--naranja);font-size:1.05em;letter-spacing:0}
 .sub{color:var(--suave);margin:0 0 28px;max-width:60ch}
-.caja>.adorno{position:absolute;top:18px;right:22px;width:var(--aw,180px);pointer-events:none;animation:flotar 7s ease-in-out infinite alternate}
+.caja>.adorno{position:absolute;top:18px;right:22px;width:min(var(--aw,180px),15vw);pointer-events:none;animation:flotar 7s ease-in-out infinite alternate}
 .caja.con-adorno>h2,.caja.con-adorno>.sub{padding-right:clamp(80px,17vw,230px)}
 @media(max-width:600px){.caja>.adorno{width:calc(var(--aw,180px)*.5);top:10px;right:10px}}
 @media(max-width:600px){.marca{display:none}.pestanas{margin-left:0}}
@@ -429,7 +429,7 @@ const series=[
  {t:'Shameless',img:'https://image.tmdb.org/t/p/w500/Yi3WVT6hOkPahOwwvmLmif1jhs.jpg'},
  {t:'The Body (El cuerpo)',img:'https://image.tmdb.org/t/p/w500/gmuXlkAxFTgy3TpWFf5cJ7Xw05c.jpg'},
  {t:'El cuento de la criada',img:'https://image.tmdb.org/t/p/w500/kAHyUzUkFv8xgJARoWEdiz9LgeY.jpg'}];
-const gatoImg='https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Cat03.jpg/600px-Cat03.jpg';
+const gatoImg='https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Cat03.jpg/960px-Cat03.jpg';
 const carteles=l=>`<div class="carteles">${l.map(x=>`<button class="cartel" data-img="${esc(x.img)}" data-t="${esc(x.t)}" aria-label="Ver carátula de ${esc(x.t)}"><div class="marco-c"><img src="${esc(x.img)}" alt="Carátula de ${esc(x.t)}" loading="lazy" referrerpolicy="no-referrer"></div><span>${esc(x.t)}</span></button>`).join('')}</div>`;
 const lista=l=>`<ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
 $('#lista-gustos').innerHTML=[
