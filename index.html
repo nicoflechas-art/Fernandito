@@ -120,19 +120,35 @@ button{font:inherit;cursor:pointer;border:0}
 <p class="aviso">Contenido de ejemplo: aquí irán sus fotos, canciones, recuerdos y cartas reales.</p>
 
 <style>
-.discos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
-.disco{background:rgba(255,240,220,.05);border:1px solid rgba(201,143,208,.3);border-radius:20px;padding:18px;display:grid;grid-template-columns:84px 1fr;gap:16px;align-items:center}
-.vinilo{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle,var(--c) 0 22%,#120810 23% 26%,transparent 27%),repeating-radial-gradient(circle,#1d0e1a 0 2px,#2c1626 3px 4px);animation:girar 6s linear infinite;animation-play-state:paused}
-.disco:hover .vinilo{animation-play-state:running}
-.disco h3{margin:0;font-size:18px;font-weight:500;line-height:1.25}
-.disco .art{margin:0;color:var(--mostaza);font-size:14px}
-.disco .nota{grid-column:1/-1;margin:0;font-size:15px;color:var(--suave)}
-.disco a{grid-column:1/-1;color:var(--amarillo);font-size:14px}
+.sonando{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;background:rgba(246,233,214,.06);border:1px solid rgba(242,163,58,.35);border-radius:24px;padding:18px;margin-bottom:26px}
+.sonando .tapa{width:clamp(110px,16vw,170px);aspect-ratio:1;border-radius:14px;object-fit:cover;box-shadow:0 14px 30px rgba(0,0,0,.5);background:#2A1426}
+.sonando .tapa.gira{animation:latir 2.4s ease-in-out infinite}
+.sonando small{color:var(--mostaza);font-size:13px}
+.sonando h3{margin:2px 0 2px;font-size:clamp(22px,3vw,30px);color:var(--amarillo);line-height:1.15}
+.sonando p{margin:0 0 10px;color:var(--suave)}
+#spotify-player{min-height:80px;border-radius:12px;overflow:hidden}
+#spotify-player iframe{border-radius:12px}
+.sp-alt{display:none;color:var(--amarillo)}
+.discos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:900px;margin:auto}
+@media(max-width:600px){.discos{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.disco{all:unset;box-sizing:border-box;cursor:pointer;display:block;border-radius:18px;padding:12px 12px 14px;background:rgba(255,240,220,.05);border:1px solid rgba(201,143,208,.3);transition:transform .25s,border-color .25s,background .25s}
+.disco:hover{transform:translateY(-4px)}
+.disco:focus-visible{outline:3px solid var(--amarillo);outline-offset:3px}
+.disco.activa{border-color:var(--amarillo);background:rgba(247,197,72,.14)}
+.disco .portada{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#2A1426;margin-bottom:10px}
+.disco .portada img{width:100%;height:100%;object-fit:cover;display:block}
+.disco .portada::after{content:"";position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:50%;background:var(--amarillo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='%232A1206'/%3E%3C/svg%3E") center/24px no-repeat;box-shadow:0 6px 14px rgba(0,0,0,.4);transition:transform .2s}
+.disco:hover .portada::after{transform:scale(1.1)}
+.disco h3{margin:0;font-size:17px;font-weight:500;line-height:1.25;color:var(--tinta)}
+.disco .art{margin:2px 0 0;color:var(--mostaza);font-size:14px}
+.sin-img{display:grid;place-items:center;height:100%;padding:10px;text-align:center;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:18px;color:var(--amarillo);background:linear-gradient(150deg,#5B2A4E,#2A1426)}
+@media(max-width:600px){.sonando{grid-template-columns:1fr;text-align:center}.sonando .tapa{margin:auto}}
 </style>
 <section class="panel" id="canciones" role="tabpanel">
   <div class="caja con-adorno"><img class="adorno" src="lunavg.webp" alt="" aria-hidden="true" style="--aw:130px;--r:0deg">
     <h2 class="titulo">LAS CANCIONES <span class="cursiva">que son tan tú</span></h2>
-    <p class="sub">Las que suenan y pensamos en ti de una. Pasa por encima y el disco gira.</p>
+    <p class="sub">Las que suenan y pensamos en ti de una. Toca una canción para ponerla.</p>
+    <div class="sonando" id="sonando"><img class="tapa" id="sn-tapa" alt=""><div><small>Sonando ahora</small><h3 id="sn-t"></h3><p id="sn-a"></p><div id="spotify-player"></div><a class="sp-alt" id="sp-alt" href="#" target="_blank" rel="noopener">Escuchar en Spotify ↗</a></div></div>
     <div class="discos" id="lista-canciones"></div>
   </div>
 </section>
@@ -173,11 +189,15 @@ button{font:inherit;cursor:pointer;border:0}
 .pieza button:focus-visible{outline:3px solid var(--amarillo);outline-offset:3px}
 .pieza::before{content:"";position:absolute;top:-9px;left:50%;width:70px;height:20px;translate:-50% 0;rotate:var(--ct,-3deg);background:rgba(247,197,72,.75);box-shadow:0 1px 2px rgba(0,0,0,.2)}
 .pieza .etq{display:block;margin-top:7px;font-family:"Great Vibes","Cormorant Garamond",cursive;font-size:20px;line-height:1;color:#8C2F5A;text-align:center}
+.videos{columns:3 230px;column-gap:20px;padding:6px}
+.videos .pieza{margin:0 0 24px}
+@media(max-width:600px){.videos{columns:2;column-gap:12px}}
+.videos .pieza video{aspect-ratio:var(--ar);object-fit:cover;width:100%;height:auto}
 .visor{position:fixed;inset:0;z-index:80;background:rgba(16,6,14,.93);display:none;place-items:center;padding:56px 64px}
 .visor.abierto{display:grid;animation:aparecer .3s ease-out}
 .visor img{max-width:100%;max-height:calc(100svh - 112px);border:8px solid #F6E9D6;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .visor button{position:absolute;width:48px;height:48px;border-radius:50%;background:var(--mostaza);color:#2A1206;font-size:24px;line-height:1}
-.v-cerrar{top:14px;right:14px}.v-ant{left:12px;top:50%;margin-top:-24px}.v-sig{right:12px;top:50%;margin-top:-24px}
+.v-cerrar{top:14px;right:14px}.vc-fig{margin:0;text-align:center}.vc-fig figcaption{margin-top:14px;font-family:"Great Vibes","Cormorant Garamond",cursive;font-size:38px;color:var(--amarillo)}#visor-c img{max-height:calc(100svh - 170px)}.v-ant{left:12px;top:50%;margin-top:-24px}.v-sig{right:12px;top:50%;margin-top:-24px}
 @media(max-width:600px){.mosaico{columns:2;column-gap:12px}.visor{padding:60px 8px}.v-ant,.v-sig{top:auto;bottom:14px}}
 </style>
 <section class="panel" id="momentos" role="tabpanel" hidden>
@@ -187,24 +207,43 @@ button{font:inherit;cursor:pointer;border:0}
     <div class="escena" id="escena"><div class="anillo" id="anillo"></div></div>
     <div class="controles"><button id="ant" aria-label="Foto anterior">‹</button><span id="pie-foto" class="cursiva"></span><button id="sig" aria-label="Foto siguiente">›</button></div>
     <div class="ficha" id="ficha" role="dialog" aria-modal="true" aria-labelledby="ficha-t"><div class="ficha-in"><button class="ficha-x" id="ficha-x" aria-label="Cerrar">×</button><img id="ficha-img" alt=""><div class="ficha-txt"><p class="ficha-t" id="ficha-t"></p><p class="ficha-d" id="ficha-d"></p><div class="ficha-nav"><button id="ficha-ant">‹ Anterior</button><button id="ficha-sig">Siguiente ›</button></div></div></div></div>
-    <div class="mas"><h3>MÁS FOTOS Y <span class="cursiva">videos</span></h3><div class="mosaico" id="mosaico"></div></div>
+    <div class="mas"><h3>MÁS <span class="cursiva">fotos</span></h3><div class="mosaico" id="mosaico"></div></div>
+    <div class="mas"><h3>NUESTROS <span class="cursiva">videos</span></h3><p class="sub" style="margin-bottom:18px">Dale play a cualquiera. Mejor con sonido.</p><div class="videos" id="videos"></div></div>
     <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Foto ampliada"><button class="v-cerrar" id="v-cerrar" aria-label="Cerrar">×</button><button class="v-ant" id="v-ant" aria-label="Foto anterior">‹</button><img id="v-img" alt=""><button class="v-sig" id="v-sig" aria-label="Foto siguiente">›</button></div>
   </div>
 </section>
 
 <style>
-.gustos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
-.gusto{border-radius:22px;padding:22px;background:rgba(255,240,220,.05);border:1px solid rgba(242,163,58,.3)}
+.gustos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.gusto{grid-column:span 2;border-radius:22px;padding:22px;background:rgba(255,240,220,.05);border:1px solid rgba(242,163,58,.3)}
+.gusto.ancho{grid-column:span 3}
 .gusto .ico{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--c);margin-bottom:12px}
-.gusto h3{margin:0 0 8px;font-size:22px;color:var(--amarillo)}
-.gusto ul{margin:0;padding-left:18px;color:var(--tinta)}
+.gusto h3{margin:0 0 12px;font-size:22px;color:var(--amarillo)}
+.gusto ul{margin:0;padding-left:18px;color:var(--tinta);font-size:18px;line-height:1.8}
 .gusto li::marker{color:var(--naranja)}
+.carteles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cartel{all:unset;box-sizing:border-box;cursor:zoom-in;display:block;text-align:center}
+.cartel .marco-c{aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:#2A1426;border:2px solid rgba(246,233,214,.8);box-shadow:0 10px 22px rgba(0,0,0,.45);transition:transform .25s}
+.cartel:hover .marco-c{transform:translateY(-4px) rotate(-1.5deg)}
+.cartel:focus-visible .marco-c{outline:3px solid var(--amarillo);outline-offset:3px}
+.cartel img{width:100%;height:100%;object-fit:cover;display:block}
+.cartel span{display:block;margin-top:8px;font-size:14px;line-height:1.3;color:var(--tinta)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:rgba(247,197,72,.16);border:1px solid rgba(247,197,72,.5);color:var(--amarillo);border-radius:999px;padding:7px 14px;font-size:16px}
+.maca{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:12px}
+.maca button{all:unset;cursor:zoom-in;display:block}
+.maca img{width:96px;height:96px;object-fit:cover;border-radius:50%;border:3px solid var(--amarillo);display:block}
+.maca b{display:block;font-family:"Great Vibes","Cormorant Garamond",cursive;font-weight:400;font-size:32px;color:var(--amarillo);line-height:1}
+.maca small{color:var(--suave);font-size:14px}
+@media(max-width:900px){.gustos{grid-template-columns:repeat(2,minmax(0,1fr))}.gusto,.gusto.ancho{grid-column:span 1}.gusto.ancho{grid-column:1/-1}}
+@media(max-width:600px){.gustos{grid-template-columns:1fr}.gusto,.gusto.ancho{grid-column:auto}}
 </style>
 <section class="panel" id="gustos" role="tabpanel" hidden>
   <div class="caja con-adorno"><img class="adorno" src="hongos2.webp" alt="" aria-hidden="true" style="--aw:140px;--r:0deg">
     <h2 class="titulo">TODO LO QUE <span class="cursiva">te encanta</span></h2>
-    <p class="sub">Un inventario muy serio de las cosas más Fernandito del mundo.</p>
+    <p class="sub">Un inventario muy serio de las cosas más Fernandito del mundo. Toca una carátula para verla en grande.</p>
     <div class="gustos" id="lista-gustos"></div>
+    <div class="visor" id="visor-c" role="dialog" aria-modal="true" aria-label="Carátula ampliada"><button class="v-cerrar" id="vc-cerrar" aria-label="Cerrar">×</button><figure class="vc-fig"><img id="vc-img" alt=""><figcaption id="vc-t"></figcaption></figure></div>
   </div>
 </section>
 
@@ -307,13 +346,25 @@ const reducido=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 
 const canciones=[
- ['Here Comes the Sun','The Beatles','Porque llegas y todo se ilumina, literal.','#F7C548'],
- ['Sunflower','Post Malone y Swae Lee','Tu flor, tu canción, tu personalidad.','#E8692A'],
- ['Dreams','Fleetwood Mac','La banda sonora oficial de tu lado hippie.','#C98FD0'],
- ['Golden Hour','JVKE','Para los atardeceres que siempre nos haces mirar.','#F2A33A'],
- ['Ojitos lindos','Bad Bunny y Bomba Estéreo','La que cantas a todo pulmón en el carro.','#B83F72'],
- ['Riptide','Vance Joy','Ukelele, sol y cero preocupaciones: tú.','#4FB3B0']];
-$('#lista-canciones').innerHTML=canciones.map(([t,a,n,c])=>`<article class="disco"><div class="vinilo" style="--c:${c}" aria-hidden="true"></div><div><h3>${esc(t)}</h3><p class="art">${esc(a)}</p></div><p class="nota">${esc(n)}</p><a href="https://open.spotify.com/search/${encodeURIComponent(t+' '+a)}" target="_blank" rel="noopener">Escuchar en Spotify ↗</a></article>`).join('');
+ {t:"Can't Catch Me Now",a:'Olivia Rodrigo',id:'56xHMIfQPoe0prrSi3BGhf',img:'03048c76bec2bdfa92703a5a'},
+ {t:'Otra noche de llorar',a:'Mon Laferte',id:'4oP6sZWbkC3fJghTsyOgkZ',img:'0b4c75d5dde5ed7ca003e27d'},
+ {t:'Estrechez de corazón',a:'Los Prisioneros',id:'3NJRgHeqBfHW8EI7ZYpg0z',img:'98daeb6fc14ffafc7abaa4c6'},
+ {t:'Lucy in the Sky with Diamonds',a:'The Beatles',id:'25yQPHgC35WNnnOUqFhgVR',img:'34ef8f7d06cf2fc2146f420a'},
+ {t:'Demasiadas mujeres',a:'C. Tangana',id:'3GaGWoU1KfVqgl7vnRHP55',img:'d8ec0490534e13599f4c2a46'},
+ {t:'Dulce introducción al caos',a:'Extremoduro',id:'1aDeaDooAd79p2sdImGG4a',img:'f015facadafea5614a6b20c2'}];
+const tapa=c=>'https://i.scdn.co/image/ab67616d00001e02'+c.img;
+const sinImg=(el,txt)=>{const d=document.createElement('div');d.className='sin-img';d.textContent=txt;el.replaceWith(d)};
+$('#lista-canciones').innerHTML=canciones.map((c,i)=>`<button class="disco" data-c="${i}" aria-label="Poner ${esc(c.t)} de ${esc(c.a)}"><div class="portada"><img src="${tapa(c)}" alt="Portada de ${esc(c.t)}" loading="lazy" referrerpolicy="no-referrer"></div><h3>${esc(c.t)}</h3><p class="art">${esc(c.a)}</p></button>`).join('');
+$('#lista-canciones').querySelectorAll('img').forEach((im,i)=>im.onerror=()=>sinImg(im.parentElement.firstElementChild,canciones[i].t));
+let spCtrl=null,spPend=null;
+const ponerCancion=(i,tocar)=>{const c=canciones[i];$('#sn-tapa').src=tapa(c);$('#sn-tapa').alt='Portada de '+c.t;$('#sn-t').textContent=c.t;$('#sn-a').textContent=c.a;$('#sp-alt').href='https://open.spotify.com/track/'+c.id;
+ document.querySelectorAll('.disco').forEach(d=>d.classList.toggle('activa',+d.dataset.c===i));$('#sn-tapa').classList.toggle('gira',!!tocar);
+ const uri='spotify:track:'+c.id;if(spCtrl){spCtrl.loadUri(uri);if(tocar)setTimeout(()=>{try{spCtrl.play()}catch(e){}},700)}else spPend={uri,tocar}};
+window.onSpotifyIframeApiReady=API=>{API.createController($('#spotify-player'),{width:'100%',height:80,uri:spPend?spPend.uri:'spotify:track:'+canciones[0].id},ctrl=>{spCtrl=ctrl;if(spPend&&spPend.tocar)setTimeout(()=>{try{ctrl.play()}catch(e){}},900)})};
+{const sc=document.createElement('script');sc.src='https://open.spotify.com/embed/iframe-api/v1';sc.async=true;sc.onerror=()=>{$('#spotify-player').style.display='none';$('#sp-alt').style.display='inline-block'};document.body.appendChild(sc);setTimeout(()=>{if(!spCtrl){$('#sp-alt').style.display='inline-block'}},6000)}
+$('#lista-canciones').addEventListener('click',e=>{const b=e.target.closest('.disco');if(b)ponerCancion(+b.dataset.c,true)});
+$('#sn-tapa').onerror=()=>{$('#sn-tapa').style.visibility='hidden'};$('#sn-tapa').onload=()=>{$('#sn-tapa').style.visibility=''};
+ponerCancion(0,false);
 
 const paleta=[['#F7C548','#E8692A'],['#B83F72','#5B2A4E'],['#F2A33A','#B83F72'],['#4FB3B0','#1F4E5A'],['#E8692A','#8C2F5A'],['#C98FD0','#5B3A6E'],['#F3E3C6','#E8692A'],['#8C2F5A','#F2A33A']];
 const fotos=[
@@ -354,11 +405,13 @@ document.addEventListener('keydown',e=>{if($('#momentos').hidden)return;if(e.key
 const reiniciar=()=>{clearInterval(auto);if(!reducido)auto=setInterval(()=>mover(1),3200)};
 
 const galFotos=[1,8,12,2,14,6,10,16,3,9,13,5,17,11,4,15,7,18,19].map(n=>`galeria/g${String(n).padStart(2,'0')}.jpg`);
-const galVideos=Array.from({length:5},(_,i)=>i+1);
 const etiquetas=['qué viaje','los cacorros','ajá','tal cual','te quiero','jajaja','modo hippie','sin filtro'];
-const items=[];let vi=0;galFotos.forEach((f,i)=>{items.push({f,i});if(i%4===2&&vi<galVideos.length)items.push({v:galVideos[vi++]})});while(vi<galVideos.length)items.push({v:galVideos[vi++]});
 const rot=i=>((i*37)%7-3)*.8;
-$('#mosaico').innerHTML=items.map((it,k)=>it.v?`<figure class="pieza" style="--rt:${rot(k)}deg;--ct:${-rot(k+2)}deg;margin-inline:0"><video src="galeria/video${it.v}.mp4" poster="galeria/video${it.v}.jpg" controls preload="none" playsinline></video><span class="etq">dale play</span></figure>`:`<figure class="pieza" style="--rt:${rot(k)}deg;--ct:${-rot(k+2)}deg;margin-inline:0"><button data-i="${it.i}" aria-label="Ampliar foto ${it.i+1}"><img src="${it.f}" alt="Foto ${it.i+1} con Sara" loading="lazy"></button>${k%3===0?`<span class="etq">${etiquetas[(k/3|0)%etiquetas.length]}</span>`:''}</figure>`).join('');
+const items=galFotos.map((f,i)=>({f,i}));
+$('#mosaico').innerHTML=items.map((it,k)=>`<figure class="pieza" style="--rt:${rot(k)}deg;--ct:${-rot(k+2)}deg;margin-inline:0"><button data-i="${it.i}" aria-label="Ampliar foto ${it.i+1}"><img src="${it.f}" alt="Foto ${it.i+1} con Sara" loading="lazy"></button>${k%3===0?`<span class="etq">${etiquetas[(k/3|0)%etiquetas.length]}</span>`:''}</figure>`).join('');
+const vids=[[6,'3/4'],[7,'9/16'],[1,'16/9'],[8,'9/16'],[9,'16/9'],[2,'16/9'],[10,'16/9'],[3,'16/9'],[5,'9/16'],[4,'16/9']];
+const etqV=['dale play','sin filtro','los cacorros','jajaja','modo hippie','qué viaje','tal cual','te quiero','ajá','caos total'];
+$('#videos').innerHTML=vids.map(([n,ar],k)=>`<figure class="pieza" style="--rt:${rot(k+1)*.6}deg;--ct:${-rot(k+3)}deg;--ar:${ar}"><video src="galeria/video${n}.mp4" poster="galeria/video${n}.jpg" controls preload="none" playsinline></video><span class="etq">${etqV[k]}</span></figure>`).join('');
 let vis=0;const visor=$('#visor');
 const verFoto=i=>{vis=(i+galFotos.length)%galFotos.length;$('#v-img').src=galFotos[vis];$('#v-img').alt=`Foto ${vis+1} con Sara`};
 $('#mosaico').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;verFoto(+b.dataset.i);visor.classList.add('abierto');$('#v-cerrar').focus()});
@@ -368,14 +421,27 @@ $('#v-ant').onclick=()=>verFoto(vis-1);$('#v-sig').onclick=()=>verFoto(vis+1);
 document.addEventListener('keydown',e=>{if(!visor.classList.contains('abierto'))return;if(e.key==='Escape')visor.classList.remove('abierto');if(e.key==='ArrowLeft')verFoto(vis-1);if(e.key==='ArrowRight')verFoto(vis+1)});
 
 const ico=(d,c)=>`<div class="ico" style="--c:${c}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2A1206" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg></div>`;
-const gustos=[
- ['Películas','<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14"/>','#F7C548',['Mamma Mia','El viaje de Chihiro','Big Fish']],
- ['Series','<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 21h8M9 2l3 4 3-4"/>','#F2A33A',['Gilmore Girls','Normal People','Skins']],
- ['Comida','<path d="M4 11h16a8 8 0 0 1-16 0zM8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/>','#E8692A',['Mango biche con sal','Pizza a medianoche','Café con canela']],
- ['Lugares','<path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>','#C98FD0',['Villa de Leyva','El mar','Cualquier mirador al atardecer']],
- ['Cosas que ama','<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3"/>','#4FB3B0',['Los girasoles','Ferias de segunda mano','Inciensos y cristales']],
- ['Su vibe','<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>','#F3E3C6',['El amarillo, siempre','Hippie aesthetic','Música a todo volumen']]];
-$('#lista-gustos').innerHTML=gustos.map(([t,d,c,l])=>`<article class="gusto">${ico(d,c)}<h3>${esc(t)}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
+const peliculas=[
+ {t:'Pearl',img:'https://upload.wikimedia.org/wikipedia/en/5/5b/Pearl_theatricalposter.jpg'},
+ {t:'La princesa Mononoke',img:'https://upload.wikimedia.org/wikipedia/en/8/8c/Princess_Mononoke_Japanese_poster.png'},
+ {t:'Todo en todas partes al mismo tiempo',img:'https://upload.wikimedia.org/wikipedia/en/1/1e/Everything_Everywhere_All_at_Once.jpg'}];
+const series=[
+ {t:'Shameless',img:'https://image.tmdb.org/t/p/w500/Yi3WVT6hOkPahOwwvmLmif1jhs.jpg'},
+ {t:'The Body (El cuerpo)',img:'https://image.tmdb.org/t/p/w500/gmuXlkAxFTgy3TpWFf5cJ7Xw05c.jpg'},
+ {t:'El cuento de la criada',img:'https://image.tmdb.org/t/p/w500/kAHyUzUkFv8xgJARoWEdiz9LgeY.jpg'}];
+const gatoImg='https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Cat03.jpg/600px-Cat03.jpg';
+const carteles=l=>`<div class="carteles">${l.map(x=>`<button class="cartel" data-img="${esc(x.img)}" data-t="${esc(x.t)}" aria-label="Ver carátula de ${esc(x.t)}"><div class="marco-c"><img src="${esc(x.img)}" alt="Carátula de ${esc(x.t)}" loading="lazy" referrerpolicy="no-referrer"></div><span>${esc(x.t)}</span></button>`).join('')}</div>`;
+const lista=l=>`<ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+$('#lista-gustos').innerHTML=[
+ `<article class="gusto ancho">${ico('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14"/>','#F7C548')}<h3>Películas</h3>${carteles(peliculas)}</article>`,
+ `<article class="gusto ancho">${ico('<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 21h8M9 2l3 4 3-4"/>','#F2A33A')}<h3>Series</h3>${carteles(series)}</article>`,
+ `<article class="gusto">${ico('<path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>','#C98FD0')}<h3>Lugares</h3>${lista(['Nocaima','El mar','El bosque'])}</article>`,
+ `<article class="gusto">${ico('<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>','#4FB3B0')}<h3>Cosas que ama</h3><div class="maca"><button class="cartel-gato" data-img="${gatoImg}" data-t="Macarena" aria-label="Ver foto de Macarena"><img src="${gatoImg}" alt="Un gato, en honor a Macarena" referrerpolicy="no-referrer"></button><div><b>Macarena</b><small>su gata, la reina de la casa</small></div></div>${lista(['Libertad','Fiesta'])}</article>`,
+ `<article class="gusto">${ico('<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>','#F3E3C6')}<h3>Su vibe</h3><div class="chips">${['El amarillo','Hippie aesthetic','El alma de la fiesta','Caótica','Graciosa'].map(x=>`<span>${esc(x)}</span>`).join('')}</div></article>`].join('');
+$('#lista-gustos').querySelectorAll('.cartel img').forEach(im=>im.onerror=()=>sinImg(im,im.closest('.cartel').dataset.t));
+const vc=$('#visor-c');const abrirCartel=(src,t)=>{$('#vc-img').src=src;$('#vc-img').alt=t;$('#vc-t').textContent=t;vc.classList.add('abierto');$('#vc-cerrar').focus()};
+$('#vc-cerrar').onclick=()=>vc.classList.remove('abierto');vc.addEventListener('click',e=>{if(e.target===vc)vc.classList.remove('abierto')});document.addEventListener('keydown',e=>{if(e.key==='Escape')vc.classList.remove('abierto')});
+$('#lista-gustos').addEventListener('click',e=>{const b=e.target.closest('[data-img]');if(!b)return;abrirCartel(b.dataset.img,b.dataset.t)});
 
 const historia=[
  ['2019','Nos conocimos','Un salón, un chiste malo y de ahí para adelante.'],
