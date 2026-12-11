@@ -6,7 +6,7 @@
 <title>Feliz cumpleaños, Fernandito</title>
 <meta name="claude:search" content="Página de cumpleaños personal para una amiga que cumple 21 años. Empieza con una pantalla que pregunta si quiere verla, con botones Sí y No y una paloma que aparece con cada No; luego tiene pestañas de canciones, fotos en un carrusel circular, gustos, línea de tiempo, cartas y un bono de regalo. Estilo de mosaico celeste con soles, lunas y girasoles pintados en amarillo, naranja y morado.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Great+Vibes&family=Special+Elite&family=Playfair+Display:wght@900&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: tierno, juguetón, hippie; un regalo hecho a mano entre amigos.
    IDEA: un mural de mosaico celeste visto a través de un arco, como una ventana de templo.
@@ -30,16 +30,16 @@ button{font:inherit;cursor:pointer;border:0}
 <div class="fondo" aria-hidden="true"></div>
 
 <style>
-#entrada{min-height:100svh;display:grid;place-items:center;padding:40px 16px 120px;position:relative;overflow:hidden}
+#entrada{min-height:100svh;display:grid;place-items:center;padding:110px 16px 120px;position:relative;overflow:hidden}
 .arco{position:relative;z-index:2;width:min(460px,92vw);background:var(--panel);border:2px solid var(--mostaza);border-radius:230px 230px 28px 28px;padding:88px 28px 34px;text-align:center;box-shadow:0 0 0 7px rgba(28,13,26,.7),0 0 0 9px rgba(184,63,114,.8),0 30px 80px rgba(0,0,0,.5)}
-.lunas{position:absolute;left:50%;top:-62px;translate:-50% 0;display:flex;align-items:center;gap:6px;width:max-content}.lunas img{display:block}.lunas .ll{width:96px;animation:brillo 5s ease-in-out infinite alternate}.lunas .lc{width:62px}
+.lunas{position:absolute;left:50%;top:-78px;translate:-50% 0;display:flex;align-items:center;gap:46px;width:max-content}.lunas img{display:block}.ll-wrap{position:relative;display:grid;place-items:center}.ll-wrap .ll{position:relative}.marco-sol{position:absolute;width:225%;max-width:none;animation:girar 80s linear infinite}.lunas .ll{width:96px;animation:brillo 5s ease-in-out infinite alternate}.lunas .lc{width:62px}
 @keyframes brillo{to{filter:drop-shadow(0 0 18px rgba(243,227,198,.55))}}
 .deco{position:absolute;pointer-events:none;z-index:1;animation:flotar 7s ease-in-out infinite alternate}
 @keyframes flotar{from{transform:translateY(0) rotate(var(--r,0deg))}to{transform:translateY(-14px) rotate(calc(var(--r,0deg) + 4deg))}}
-.d-luna{left:4%;top:5%;width:min(120px,12vw);--r:-10deg}.d-mari{left:3%;top:20%;width:min(300px,25vw);--r:-8deg;animation-duration:5s}.d-chi{right:5%;top:5%;width:min(190px,15vw);--r:14deg}.d-poli{left:19%;top:3%;width:min(140px,11vw);--r:-16deg;animation-duration:6s}.d-hongos{left:50%;bottom:0;width:min(190px,22vw);translate:-50% 0;animation:none;z-index:0}
+.d-luna{left:4%;top:4%;width:min(150px,13vw);--r:-6deg}.d-mari{left:4%;top:26%;width:min(230px,19vw);--r:-10deg;animation-duration:5s}.d-chi{right:4%;top:6%;width:min(260px,20vw);--r:12deg}.d-poli{left:21%;top:4%;width:min(110px,9vw);--r:-16deg;animation-duration:6s}.d-vela{left:31%;bottom:0;width:min(80px,7vw);animation:none;z-index:2}.d-hongos2{right:30%;bottom:0;width:min(120px,10vw);animation:none;z-index:2}.d-hongos{left:50%;bottom:0;width:min(150px,18vw);translate:-50% 0;animation:none;z-index:0}
 @keyframes girar{to{rotate:360deg}}
 .de{font-size:13px;color:var(--mostaza);margin:0 0 6px}
-.arco{padding-top:96px}
+.arco{padding-top:128px}
 #entrada .titulo{font-size:clamp(52px,13vw,86px)}
 .cumple{font-size:clamp(28px,6vw,38px);color:var(--naranja);margin:4px 0 14px;line-height:1.1}
 #pregunta{font-size:18px;min-height:3.2em;margin:0 0 18px;display:grid;place-items:center;transition:opacity .25s}
@@ -57,11 +57,11 @@ button{font:inherit;cursor:pointer;border:0}
 @keyframes picar{0%,100%{transform:rotate(-25deg)}45%{transform:rotate(18deg)}}
 @keyframes llegar{from{opacity:0;translate:0 -60px}}
 .migaja-txt{position:absolute;bottom:110px;font-size:13px;color:var(--beige);background:rgba(28,13,26,.85);padding:3px 10px;border-radius:12px;white-space:nowrap}
-@media(max-width:600px){.esquina{width:78vw}.esquina.izq{display:none}.paloma{width:84px}.d-mari{display:none}.d-chi{width:22vw;top:2%}.d-poli{display:none}.d-luna{width:16vw;top:2%}.d-hongos{display:none}.lunas .ll{width:76px}.lunas .lc{width:48px}}
+@media(max-width:600px){.esquina{width:78vw}.esquina.izq{display:none}.paloma{width:84px}.d-mari{display:none}.d-chi{width:22vw;top:2%}.d-poli{display:none}.d-luna{width:16vw;top:2%}.d-hongos,.d-vela,.d-hongos2{display:none}.lunas .ll{width:76px}.lunas .lc{width:44px}.lunas{gap:34px}}
 </style>
 <section id="entrada" aria-label="Bienvenida">
   <div class="arco">
-    <div class="lunas" aria-hidden="true"><img class="lc" src="lunaiz.webp" alt=""><img class="ll" src="lunallena.webp" alt=""><img class="lc" src="lunader.webp" alt=""></div>
+    <div class="lunas" aria-hidden="true"><img class="lc" src="lunaiz.webp" alt=""><span class="ll-wrap"><img class="marco-sol" src="solmarco.webp" alt=""><img class="ll" src="lunallena.webp" alt=""></span><img class="lc" src="lunader.webp" alt=""></div>
     <p class="de">De parte de tus migajeros favoritos</p>
     <h1 class="titulo">FERNANDITO</h1>
     <p class="cumple cursiva">feliz cumpleaños 21</p>
@@ -69,11 +69,13 @@ button{font:inherit;cursor:pointer;border:0}
     <div class="botones"><button id="si">Sí, quiero</button><button id="no">No</button></div>
     <p class="fecha">17 · 11 · 2026</p>
   </div>
-  <img class="deco d-luna" src="luna.webp" alt="" aria-hidden="true">
-  <img class="deco d-mari" src="mariposa.webp" alt="" aria-hidden="true">
-  <img class="deco d-chi" src="chicharra.webp" alt="" aria-hidden="true">
-  <img class="deco d-poli" src="polilla.webp" alt="" aria-hidden="true">
-  <img class="deco d-hongos" src="hongos.webp" alt="" aria-hidden="true">
+  <img class="deco d-luna" src="lunacara.webp" alt="" aria-hidden="true">
+  <img class="deco d-mari" src="mariposa2.webp" alt="" aria-hidden="true">
+  <img class="deco d-chi" src="chicharra2.webp" alt="" aria-hidden="true">
+  <img class="deco d-poli" src="lunavg.webp" alt="" aria-hidden="true">
+  <img class="deco d-hongos" src="tronco.webp" alt="" aria-hidden="true">
+  <img class="deco d-vela" src="vela.webp" alt="" aria-hidden="true">
+  <img class="deco d-hongos2" src="hongos2.webp" alt="" aria-hidden="true">
   <img class="esquina izq" src="girasoles.webp" alt="" aria-hidden="true">
   <img class="esquina der" src="girasoles.webp" alt="" aria-hidden="true">
   <div id="palomas" aria-hidden="true"></div>
@@ -128,7 +130,7 @@ button{font:inherit;cursor:pointer;border:0}
 .disco a{grid-column:1/-1;color:var(--amarillo);font-size:14px}
 </style>
 <section class="panel" id="canciones" role="tabpanel">
-  <div class="caja con-adorno"><img class="adorno" src="polilla.webp" alt="" aria-hidden="true" style="--aw:170px;--r:12deg">
+  <div class="caja con-adorno"><img class="adorno" src="lunavg.webp" alt="" aria-hidden="true" style="--aw:130px;--r:0deg">
     <h2 class="titulo">LAS CANCIONES <span class="cursiva">que son tan tú</span></h2>
     <p class="sub">Las que suenan y pensamos en ti de una. Pasa por encima y el disco gira.</p>
     <div class="discos" id="lista-canciones"></div>
@@ -153,7 +155,7 @@ button{font:inherit;cursor:pointer;border:0}
 .pieza.video::after{content:"";position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:var(--amarillo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='%232A1206'/%3E%3C/svg%3E") center/26px no-repeat}
 </style>
 <section class="panel" id="momentos" role="tabpanel" hidden>
-  <div class="caja con-adorno"><img class="adorno" src="mariposa.webp" alt="" aria-hidden="true" style="--aw:240px;--r:-6deg">
+  <div class="caja con-adorno"><img class="adorno" src="mariposa2.webp" alt="" aria-hidden="true" style="--aw:190px;--r:-8deg">
     <h2 class="titulo">NUESTROS MEJORES <span class="cursiva">momentos</span></h2>
     <p class="sub">Ocho fotos que giran en círculo. Arrástralas con el mouse o el dedo, usa las flechas o deja que den la vuelta solas.</p>
     <div class="escena" id="escena"><div class="anillo" id="anillo"></div></div>
@@ -171,7 +173,7 @@ button{font:inherit;cursor:pointer;border:0}
 .gusto li::marker{color:var(--naranja)}
 </style>
 <section class="panel" id="gustos" role="tabpanel" hidden>
-  <div class="caja con-adorno"><img class="adorno" src="hongos.webp" alt="" aria-hidden="true" style="--aw:170px;--r:0deg">
+  <div class="caja con-adorno"><img class="adorno" src="hongos2.webp" alt="" aria-hidden="true" style="--aw:140px;--r:0deg">
     <h2 class="titulo">TODO LO QUE <span class="cursiva">te encanta</span></h2>
     <p class="sub">Un inventario muy serio de las cosas más Fernandito del mundo.</p>
     <div class="gustos" id="lista-gustos"></div>
@@ -190,7 +192,7 @@ button{font:inherit;cursor:pointer;border:0}
 .tarj p{margin:0;color:var(--suave);font-size:16px}
 </style>
 <section class="panel" id="historia" role="tabpanel" hidden>
-  <div class="caja con-adorno"><img class="adorno" src="luna.webp" alt="" aria-hidden="true" style="--aw:120px;--r:-12deg">
+  <div class="caja con-adorno"><img class="adorno" src="lunacara.webp" alt="" aria-hidden="true" style="--aw:150px;--r:-6deg">
     <h2 class="titulo">NUESTRA HISTORIA <span class="cursiva">juntos</span></h2>
     <p class="sub">Del día que nos conocimos a hoy, de luna nueva a luna llena.</p>
     <ol class="linea" id="lista-historia"></ol>
@@ -218,7 +220,7 @@ button{font:inherit;cursor:pointer;border:0}
 .env{transition:transform .3s}
 </style>
 <section class="panel" id="cartas" role="tabpanel" hidden>
-  <div class="caja con-adorno"><img class="adorno" src="chicharra.webp" alt="" aria-hidden="true" style="--aw:130px;--r:18deg">
+  <div class="caja con-adorno"><img class="adorno" src="vela.webp" alt="" aria-hidden="true" style="--aw:80px;--r:0deg">
     <h2 class="titulo">LO QUE TE QUEREMOS <span class="cursiva">contar</span></h2>
     <p class="sub">Dos sobres, uno de cada uno. Tócalos para abrirlos.</p>
     <div class="sobres" id="lista-cartas"></div>
@@ -229,68 +231,58 @@ button{font:inherit;cursor:pointer;border:0}
 .regalo{text-align:center}
 #abrir{background:var(--amarillo);color:#2A1206;font-size:20px;font-weight:500;padding:16px 34px;border-radius:999px;box-shadow:0 7px 0 #B8741C;margin:10px 0 20px;animation:latir 1.6s ease-in-out infinite}
 @keyframes latir{50%{transform:scale(1.06)}}
-.boleto{display:none;max-width:880px;margin:14px auto 0;text-align:left;filter:drop-shadow(0 20px 30px rgba(0,0,0,.55))}
+.boleto{display:none;max-width:920px;margin:14px auto 0;text-align:left;filter:drop-shadow(0 18px 28px rgba(0,0,0,.55))}
 .boleto.visible{display:block;animation:sacar 1s cubic-bezier(.2,.8,.3,1)}
 @keyframes sacar{from{opacity:0;transform:translateY(50px) rotate(-7deg) scale(.9)}}
-.bol{background:#2A1426;padding:11px;display:grid;grid-template-columns:minmax(0,1fr) 150px;transform:rotate(-1.6deg);transition:transform .4s;-webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 95%,#000) 0 0/51% 26px repeat-y,radial-gradient(circle 9px at 100% 50%,#0000 95%,#000) 100% 0/51% 26px repeat-y;mask:radial-gradient(circle 9px at 0 50%,#0000 95%,#000) 0 0/51% 26px repeat-y,radial-gradient(circle 9px at 100% 50%,#0000 95%,#000) 100% 0/51% 26px repeat-y}
-.bol:hover{transform:rotate(0)}
-.cuerpo,.talon{position:relative;color:#3A1A14;background:radial-gradient(ellipse at 38% 30%,#FDDC78,#F6C23E 62%,#E8A72A)}
-.cuerpo{border-radius:8px 0 0 8px;padding:12px}
-.talon{border-radius:0 8px 8px 0;padding:12px 10px;border-left:2px dashed #5A2A1E}
-.talon::before,.talon::after{content:"";position:absolute;left:-13px;width:24px;height:24px;border-radius:50%;background:#2A1426}
-.talon::before{top:-23px}.talon::after{bottom:-23px}
-.marco{position:relative;height:100%;border:1.5px solid #5A2A1E;border-radius:8px;padding:20px clamp(16px,3.5vw,34px) 16px;text-align:center}
-.marco::before{content:"";position:absolute;inset:5px;border:1px solid #5A2A1E;border-radius:5px;pointer-events:none}
-.esq{position:absolute;width:20px;height:20px}.esq.a{top:10px;left:10px}.esq.b{top:10px;right:10px}.esq.c{bottom:10px;left:10px}.esq.d{bottom:10px;right:10px}
-.cap{font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:#5A2A1E;margin:0}
-.script{font-family:"Great Vibes","Cormorant Garamond",cursive;font-size:clamp(40px,6.4vw,62px);color:#3A1530;line-height:1.15;margin:4px 0 2px;display:flex;align-items:center;justify-content:center;gap:12px}
-.script img{width:clamp(22px,3vw,32px);flex:none}
-.regla{display:flex;align-items:center;gap:12px}.regla::before,.regla::after{content:"";flex:1;height:1.5px;background:#5A2A1E}
-.grande{font-family:Anton,Impact,sans-serif;font-size:clamp(40px,7vw,70px);letter-spacing:.07em;color:#A8361A;line-height:1.05;margin:8px 0 4px}
-.grande span{font-size:.6em;letter-spacing:.04em;white-space:nowrap}
-.fila{display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid #5A2A1E;border-bottom:1.5px solid #5A2A1E;margin:14px 0 10px}
-.fila p{margin:0;padding:8px 6px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:#3A1A14}
-.fila p+p{border-left:1.5px solid #5A2A1E}
-.letra{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#5A2A1E;margin:0}
-.letra b{color:#A8361A;font-weight:500}
-.talon .marco{display:grid;grid-template-rows:auto 1fr auto;gap:8px;padding:16px 8px}
-.fecha-t{font-family:Anton,Impact,sans-serif;letter-spacing:.12em;color:#5A2A1E;font-size:17px;margin:0}
-.vert{display:flex;justify-content:center;align-items:center;gap:8px}
-.vert p{writing-mode:vertical-rl;margin:0;letter-spacing:.2em;text-transform:uppercase}
-.vert .chico{font-size:12px;font-weight:500;color:#5A2A1E}
-.vert .admite{font-family:Anton,Impact,sans-serif;font-size:36px;letter-spacing:.12em;color:#A8361A;line-height:1}
-.num{font-size:13px;letter-spacing:.1em;margin:0;color:#3A1A14;font-weight:500}
-@media(max-width:600px){.bol{grid-template-columns:1fr;transform:none}.cuerpo{border-radius:8px 8px 0 0}.talon{border-radius:0 0 8px 8px;border-left:0;border-top:2px dashed #5A2A1E}.talon::before,.talon::after{display:none}.vert p{writing-mode:horizontal-tb}.vert{flex-direction:column;gap:4px}.vert .admite{font-size:24px;white-space:nowrap}.script img{display:none}.marco{padding-inline:14px}.fila{grid-template-columns:1fr}.fila p+p{border-left:0;border-top:1.5px solid #5A2A1E}}
-.regalo-lunas{display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:10px}.regalo-lunas img{width:60px}.regalo-lunas img:nth-child(2){width:96px}
+.tk{--p:240px;--r:18px;--tinta:#2B1A10;position:relative;display:grid;grid-template-columns:58px minmax(0,1fr) var(--p);min-height:300px;background:linear-gradient(135deg,#FCDA6A,#F6C23E 55%,#ECAE2E);color:var(--tinta);font-family:"Special Elite","Courier New",monospace;transform:rotate(-1.4deg);transition:transform .4s;
+-webkit-mask:radial-gradient(circle at 0 0,#0000 var(--r),#000 calc(var(--r) + .5px)),radial-gradient(circle at 100% 0,#0000 var(--r),#000 calc(var(--r) + .5px)),radial-gradient(circle at 0 100%,#0000 var(--r),#000 calc(var(--r) + .5px)),radial-gradient(circle at 100% 100%,#0000 var(--r),#000 calc(var(--r) + .5px)),radial-gradient(circle at calc(100% - var(--p)) 0,#0000 12px,#000 12.5px),radial-gradient(circle at calc(100% - var(--p)) 100%,#0000 12px,#000 12.5px);-webkit-mask-composite:source-in;
+mask:radial-gradient(circle at 0 0,#0000 var(--r),#000 calc(var(--r) + .5px)),radial-gradient(circle at 100% 0,#0000 var(--r),#000 calc(var(--r) + .5px)),radial-gradient(circle at 0 100%,#0000 var(--r),#000 calc(var(--r) + .5px)),radial-gradient(circle at 100% 100%,#0000 var(--r),#000 calc(var(--r) + .5px)),radial-gradient(circle at calc(100% - var(--p)) 0,#0000 12px,#000 12.5px),radial-gradient(circle at calc(100% - var(--p)) 100%,#0000 12px,#000 12.5px);mask-composite:intersect}
+.tk:hover{transform:rotate(0)}
+.tira{display:flex;align-items:center;justify-content:center;gap:7px;padding:26px 4px}
+.barras{width:15px;align-self:stretch;margin:6px 0;background:repeating-linear-gradient(to bottom,var(--tinta) 0 2px,#0000 2px 3px,var(--tinta) 3px 4px,#0000 4px 7px,var(--tinta) 7px 10px,#0000 10px 12px,var(--tinta) 12px 13px,#0000 13px 16px)}
+.tira p{writing-mode:vertical-rl;transform:rotate(180deg);margin:0;font-size:12px;letter-spacing:.28em;white-space:nowrap}
+.tk-main{border-left:1.5px solid var(--tinta);padding:20px 0;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.tk-de{margin:0 0 2px;font-size:13px;letter-spacing:.24em}
+.tk-script{font-family:"Great Vibes","Cormorant Garamond",cursive;font-size:clamp(42px,6.6vw,64px);line-height:1.1;margin:0 16px 8px;color:#3A1530}
+.tk-linea{margin:0;border-top:1.5px solid var(--tinta);border-bottom:1.5px solid var(--tinta);padding:7px 10px;font-size:14px;letter-spacing:.22em}
+.tk-grande{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:clamp(56px,9.5vw,100px);letter-spacing:.05em;line-height:1;margin:10px 12px 12px;color:#2B1A10;text-shadow:2px 2px 0 rgba(168,54,26,.35)}
+.tk-talon{border-left:2px dashed var(--tinta);padding:20px 20px 18px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.tk-logo{display:flex;align-items:center;justify-content:center;gap:4px;margin-bottom:6px}
+.tk-logo img{width:58px;animation:girar 30s linear infinite}
+.tk-logo span{font-family:"Great Vibes","Cormorant Garamond",cursive;font-size:46px;line-height:1;color:#3A1530}
+.tk-campo{margin:0;font-size:13px;line-height:1.45;letter-spacing:.03em;text-transform:uppercase}
+.tk-campo b{font-weight:400;opacity:.75}
+@media(max-width:600px){.tk{grid-template-columns:1fr;transform:none;-webkit-mask:radial-gradient(circle at 0 0,#0000 var(--r),#000 calc(var(--r) + .5px)),radial-gradient(circle at 100% 0,#0000 var(--r),#000 calc(var(--r) + .5px)),radial-gradient(circle at 0 100%,#0000 var(--r),#000 calc(var(--r) + .5px)),radial-gradient(circle at 100% 100%,#0000 var(--r),#000 calc(var(--r) + .5px));-webkit-mask-composite:source-in;mask:radial-gradient(circle at 0 0,#0000 var(--r),#000 calc(var(--r) + .5px)),radial-gradient(circle at 100% 0,#0000 var(--r),#000 calc(var(--r) + .5px)),radial-gradient(circle at 0 100%,#0000 var(--r),#000 calc(var(--r) + .5px)),radial-gradient(circle at 100% 100%,#0000 var(--r),#000 calc(var(--r) + .5px));mask-composite:intersect}.tira{display:none}.tk-main{border-left:0}.tk-talon{border-left:0;border-top:2px dashed var(--tinta)}.tk-linea{font-size:12px;letter-spacing:.14em}}
+.regalo-lunas{display:flex;justify-content:center;align-items:center;gap:70px;margin-bottom:10px}.regalo-lunas img{width:60px}.regalo-lunas .ll{width:96px}.regalo-lunas .marco-sol{width:225%}.regalo-lunas{margin:40px 0 46px}
 .regalo-deco{display:flex;justify-content:space-between;align-items:flex-end;max-width:820px;margin:26px auto 0}.regalo-deco img{height:clamp(110px,16vw,180px);animation:flotar 8s ease-in-out infinite alternate}
 </style>
 <section class="panel" id="regalo" role="tabpanel" hidden>
   <div class="caja regalo">
-    <div class="regalo-lunas" aria-hidden="true"><img src="lunaiz.webp" alt=""><img src="lunallena.webp" alt=""><img src="lunader.webp" alt=""></div>
+    <div class="regalo-lunas lunas-r" aria-hidden="true"><img src="lunaiz.webp" alt=""><span class="ll-wrap"><img class="marco-sol" src="solmarco.webp" alt=""><img src="lunallena.webp" alt="" class="ll"></span><img src="lunader.webp" alt=""></div>
     <h2 class="titulo">TU <span class="cursiva">regalo</span></h2>
     <p class="sub" style="margin-inline:auto">Algo para que lleves contigo para siempre.</p>
     <button id="abrir">Abrir mi regalo</button>
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gs" viewBox="-30 -30 60 60"><g fill="#E8892A" stroke="#5A2A1E" stroke-width="1.5"><ellipse cy="-17" rx="5" ry="10"/><ellipse cy="-17" rx="5" ry="10" transform="rotate(45)"/><ellipse cy="-17" rx="5" ry="10" transform="rotate(90)"/><ellipse cy="-17" rx="5" ry="10" transform="rotate(135)"/><ellipse cy="-17" rx="5" ry="10" transform="rotate(180)"/><ellipse cy="-17" rx="5" ry="10" transform="rotate(225)"/><ellipse cy="-17" rx="5" ry="10" transform="rotate(270)"/><ellipse cy="-17" rx="5" ry="10" transform="rotate(315)"/></g><circle r="9" fill="#5A2A1E"/></symbol></svg>
     <div class="boleto" id="bono">
-      <div class="bol">
-        <div class="cuerpo"><div class="marco">
-          <svg class="esq a" aria-hidden="true"><use href="#gs"/></svg><svg class="esq b" aria-hidden="true"><use href="#gs"/></svg><svg class="esq c" aria-hidden="true"><use href="#gs"/></svg><svg class="esq d" aria-hidden="true"><use href="#gs"/></svg>
-          <p class="cap">De parte de los cacorros</p>
-          <p class="script"><img src="lunaiz.webp" alt="" aria-hidden="true">Feliz cumpleaños, Sara<img src="lunader.webp" alt="" aria-hidden="true"></p>
-          <p class="cap regla">un bono exclusivo para</p>
-          <p class="grande">TU TATUAJE <span>($190.000)</span></p>
-          <p class="cap">En el estudio que tú elijas · con el diseño que tú quieras</p>
-          <div class="fila"><p>Válido hasta el 1 · ene · 2027</p><p>Código FERNANDITO-21</p></div>
-          <p class="letra">Girasoles y buena vibra · <b>sin lágrimas</b> · <b>y un pokerón después</b></p>
-        </div></div>
-        <div class="talon"><div class="marco">
-          <p class="fecha-t">17.11.2026</p>
-          <div class="vert"><p class="chico">Cumple 21</p><p class="admite">★ ADMITE UNA ★</p><p class="chico">Fila 21 · Puesto 01</p></div>
-          <p class="num">No. 1711021</p>
-        </div></div>
+      <div class="tk">
+        <div class="tira" aria-hidden="true"><div class="barras"></div><p>BONO DE REGALO · TATUAJE</p></div>
+        <div class="tk-main">
+          <p class="tk-de">DE PARTE DE LOS CACORROS</p>
+          <p class="tk-script">Feliz cumpleaños, Sara</p>
+          <p class="tk-linea">TE GANASTE UN</p>
+          <p class="tk-grande">TATUAJE</p>
+          <p class="tk-linea">EN EL ESTUDIO QUE TÚ ELIJAS</p>
+        </div>
+        <div class="tk-talon">
+          <div class="tk-logo"><img src="girasol2.webp" alt="" aria-hidden="true"><span>Tatuaje</span></div>
+          <p class="tk-campo"><b>Para:</b> Sara "Fernandito"</p>
+          <p class="tk-campo"><b>De:</b> Los cacorros</p>
+          <p class="tk-campo"><b>Valor:</b> $190.000 COP</p>
+          <p class="tk-campo"><b>Válido hasta:</b> 01/01/2027</p>
+          <p class="tk-campo"><b>Mensaje:</b> Sin lágrimas y un pokerón después.</p>
+        </div>
       </div>
     </div>
-    <div class="regalo-deco" aria-hidden="true"><img src="margarita.webp" alt="" class="m1"><img src="hongos.webp" alt="" class="m2"></div>
+    <div class="regalo-deco" aria-hidden="true"><img src="tronco.webp" alt="" class="m1"><img src="girasol2.webp" alt="" class="m2"></div>
   </div>
 </section>
 
@@ -306,9 +298,9 @@ button{font:inherit;cursor:pointer;border:0}
 @keyframes caer{to{transform:translateY(110vh) rotate(720deg)}}
 </style>
 <footer class="pie">
-  <img class="mp" src="mariposa.webp" alt="" aria-hidden="true">
+  <img class="mp" src="mariposa2.webp" alt="" aria-hidden="true">
   <div class="pie-txt"><p class="titulo">FELIZ CUMPLEAÑOS, FERNANDITO</p><p class="cursiva" style="font-size:28px;color:var(--naranja)">te queremos mucho, Sara</p></div>
-  <img class="h" src="hongos.webp" alt="" aria-hidden="true">
+  <img class="h" src="hongos2.webp" alt="" aria-hidden="true">
   <img class="i" src="girasoles.webp" alt="" aria-hidden="true"><img class="d" src="girasoles.webp" alt="" aria-hidden="true">
 </footer>
 </div>
