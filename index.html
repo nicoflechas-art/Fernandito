@@ -147,18 +147,28 @@ button{font:inherit;cursor:pointer;border:0}
 .foto .desc p{margin:0}
 .foto.ver .desc{transform:none}.foto.ver .toca{opacity:0}
 .recuerdo{display:none;max-width:520px;margin:14px auto 0;background:var(--beige);color:#3E2418;border-radius:16px;padding:14px 16px;font-size:16px;line-height:1.5;animation:aparecer .4s ease-out}
-@media(max-width:600px){.foto .desc{display:none}.recuerdo.vis{display:block}}
-@media(max-width:600px){.escena{height:300px}}
+@media(max-width:600px){.foto .toca{display:none}.foto .desc{display:none}.recuerdo.vis{display:block}}
+@media(max-width:600px){.escena{height:250px}}
 .controles{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:10px}
 .controles button{width:46px;height:46px;border-radius:50%;background:var(--mostaza);color:#2A1206;font-size:20px}
 #pie-foto{min-width:14ch;text-align:center;font-size:24px;color:var(--amarillo)}
 .mas{margin-top:46px}
 .mas h3{font-family:Anton,Impact,sans-serif;font-weight:400;color:var(--amarillo);font-size:28px;margin:0 0 16px;letter-spacing:.03em}
 .mas h3 .cursiva{color:var(--naranja);font-size:1.1em;letter-spacing:0}
-.mosaico{columns:3 220px;column-gap:14px}
-.pieza{break-inside:avoid;margin-bottom:14px;border-radius:16px;position:relative;display:grid;place-items:end start;padding:12px;font-size:13px;color:#fff;border:1px solid rgba(243,227,198,.35)}
-.pieza span{background:rgba(28,13,26,.75);padding:3px 10px;border-radius:10px}
-.pieza.video::after{content:"";position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:var(--amarillo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='%232A1206'/%3E%3C/svg%3E") center/26px no-repeat}
+.mosaico{columns:4 200px;column-gap:18px;padding:6px}
+.pieza{break-inside:avoid;margin:0 0 22px;background:#F6E9D6;padding:9px 9px 12px;border-radius:6px;box-shadow:0 12px 26px rgba(0,0,0,.45);transform:rotate(var(--rt,0deg));transition:transform .35s;position:relative}
+.pieza:hover{transform:rotate(0) scale(1.03);z-index:2}
+.pieza img,.pieza video{display:block;width:100%;height:auto;border-radius:3px;background:#2A1426}
+.pieza button{all:unset;display:block;cursor:zoom-in;width:100%}
+.pieza button:focus-visible{outline:3px solid var(--amarillo);outline-offset:3px}
+.pieza::before{content:"";position:absolute;top:-9px;left:50%;width:70px;height:20px;translate:-50% 0;rotate:var(--ct,-3deg);background:rgba(247,197,72,.75);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.pieza .etq{display:block;margin-top:7px;font-family:"Great Vibes","Cormorant Garamond",cursive;font-size:20px;line-height:1;color:#8C2F5A;text-align:center}
+.visor{position:fixed;inset:0;z-index:80;background:rgba(16,6,14,.93);display:none;place-items:center;padding:56px 64px}
+.visor.abierto{display:grid;animation:aparecer .3s ease-out}
+.visor img{max-width:100%;max-height:calc(100svh - 112px);border:8px solid #F6E9D6;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.visor button{position:absolute;width:48px;height:48px;border-radius:50%;background:var(--mostaza);color:#2A1206;font-size:24px;line-height:1}
+.v-cerrar{top:14px;right:14px}.v-ant{left:12px;top:50%;margin-top:-24px}.v-sig{right:12px;top:50%;margin-top:-24px}
+@media(max-width:600px){.mosaico{columns:2;column-gap:12px}.visor{padding:60px 8px}.v-ant,.v-sig{top:auto;bottom:14px}}
 </style>
 <section class="panel" id="momentos" role="tabpanel" hidden>
   <div class="caja con-adorno"><img class="adorno" src="mariposa2.webp" alt="" aria-hidden="true" style="--aw:190px;--r:-8deg">
@@ -168,6 +178,7 @@ button{font:inherit;cursor:pointer;border:0}
     <div class="controles"><button id="ant" aria-label="Foto anterior">‹</button><span id="pie-foto" class="cursiva"></span><button id="sig" aria-label="Foto siguiente">›</button></div>
     <p class="recuerdo" id="recuerdo" aria-live="polite"></p>
     <div class="mas"><h3>MÁS FOTOS Y <span class="cursiva">videos</span></h3><div class="mosaico" id="mosaico"></div></div>
+    <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Foto ampliada"><button class="v-cerrar" id="v-cerrar" aria-label="Cerrar">×</button><button class="v-ant" id="v-ant" aria-label="Foto anterior">‹</button><img id="v-img" alt=""><button class="v-sig" id="v-sig" aria-label="Foto siguiente">›</button></div>
   </div>
 </section>
 
@@ -302,20 +313,20 @@ const fotos=[
  {src:'foto4.jpg',t:'Yopal en pijama',d:'En Yopal, en pijama JAJAJ, después de ser picados por las hormigas.'},
  {src:'foto5.jpg',t:'El parque',d:'Parchados en el parque donde peleaba con la ex JAJAJA, pero felices hablando mierda.'},
  {src:'foto6.jpg',t:'Cine Melany',d:'En el cine Melany, jajaaj, viendo El conjuro, cuando nos gastamos 18 mil sin comida JAJAJAJ.'}];
-const N=fotos.length,PASO=360/N;
+const N=fotos.length,M=N<10?N*2:N,PASO=360/M;
 const anillo=$('#anillo');
-anillo.innerHTML=fotos.map((f,i)=>`<div class="foto"><img src="${f.src}" alt="${esc(f.t)}" draggable="false"><span class="toca">Toca para leer</span><div class="desc"><p>${esc(f.d)}</p></div></div>`).join('');
+anillo.innerHTML=Array.from({length:M},(_,i)=>fotos[i%N]).map((f,i)=>`<div class="foto"><img src="${f.src}" alt="${esc(f.t)}" draggable="false"><span class="toca">Toca para leer</span><div class="desc"><p>${esc(f.d)}</p></div></div>`).join('');
 let paso=0,auto;
 let ancho=160;
-const frente=()=>(((Math.round(paso))%N)+N)%N;
+const frente=()=>(((Math.round(paso))%M)+M)%M;
 const cerrarDesc=()=>{anillo.querySelectorAll('.foto.ver').forEach(el=>el.classList.remove('ver'));$('#recuerdo').classList.remove('vis')};
-const colocar=()=>{const cw=$('#escena').clientWidth;const w=cw<600?Math.min(170,cw*.44):Math.min(230,Math.max(130,cw*.22));ancho=w;const r=w*.65/Math.sin(Math.PI/N);anillo.style.setProperty('--w',w+'px');[...anillo.children].forEach((el,i)=>{let rel=((i-paso)%N+N)%N;if(rel>N/2)rel-=N;const a=Math.abs(rel)*PASO;el.style.transform=`rotateY(${i*PASO}deg) translateZ(${-r}px)`;el.style.opacity=a>100?0:a>60?.55:1;el.style.visibility=a>110?'hidden':''});anillo.style.transform=`translateZ(${r}px) rotateY(${-paso*PASO}deg)`;$('#pie-foto').textContent=fotos[frente()].t};
+const colocar=()=>{const cw=$('#escena').clientWidth;const w=cw<600?Math.min(130,cw*.32):Math.min(200,Math.max(120,cw*.17));ancho=w;const r=w*.58/Math.sin(Math.PI/M);anillo.style.setProperty('--w',w+'px');[...anillo.children].forEach((el,i)=>{let rel=((i-paso)%M+M)%M;if(rel>M/2)rel-=M;const a=Math.abs(rel)*PASO;el.style.transform=`rotateY(${i*PASO}deg) translateZ(${-r}px)`;el.style.opacity=a>PASO*2.6?0:a>PASO*1.5?.8:1;el.style.visibility=a>PASO*2.9?'hidden':''});anillo.style.transform=`translateZ(${r}px) rotateY(${-paso*PASO}deg)`;$('#pie-foto').textContent=fotos[frente()%N].t};
 const esc3=$('#escena');let arr=null;
 esc3.addEventListener('pointerdown',e=>{arr={x:e.clientX,p:paso,mov:false};esc3.setPointerCapture(e.pointerId);anillo.style.transition='none';clearInterval(auto)});
 esc3.addEventListener('pointermove',e=>{if(!arr)return;const dx=e.clientX-arr.x;if(Math.abs(dx)>6&&!arr.mov){arr.mov=true;esc3.classList.add('arrastrando');cerrarDesc()}if(arr.mov){paso=arr.p-dx/(ancho*1.25);colocar()}});
 const soltar=e=>{if(!arr)return;const tap=!arr.mov;arr=null;anillo.style.transition='';esc3.classList.remove('arrastrando');
  if(tap&&e&&e.type==='pointerup'){const b=esc3.getBoundingClientRect(),x=e.clientX-(b.left+b.width/2);
-  if(Math.abs(x)<ancho*.55){const el=anillo.children[frente()];const ver=!el.classList.contains('ver');cerrarDesc();el.classList.toggle('ver',ver);if(ver){$('#recuerdo').textContent=fotos[frente()].d;$('#recuerdo').classList.add('vis');clearInterval(auto);return}}
+  if(Math.abs(x)<ancho*.55){const el=anillo.children[frente()];const ver=!el.classList.contains('ver');cerrarDesc();el.classList.toggle('ver',ver);if(ver){$('#recuerdo').textContent=fotos[frente()%N].d;$('#recuerdo').classList.add('vis');clearInterval(auto);return}}
   else{cerrarDesc();paso+=x<0?1:-1}}
  paso=Math.round(paso);colocar();reiniciar()};
 esc3.addEventListener('pointerup',soltar);esc3.addEventListener('pointercancel',soltar);
@@ -325,8 +336,19 @@ $('#ant').onclick=()=>{mover(-1);reiniciar()};$('#sig').onclick=()=>{mover(1);re
 document.addEventListener('keydown',e=>{if($('#momentos').hidden)return;if(e.key==='ArrowLeft'){mover(-1);reiniciar()}if(e.key==='ArrowRight'){mover(1);reiniciar()}});
 const reiniciar=()=>{clearInterval(auto);if(!reducido)auto=setInterval(()=>mover(1),3200)};
 
-const piezas=[[260,'Foto del paseo'],[180,'Video del karaoke',1],[220,'Selfie borrosa pero bonita'],[300,'Foto en el mirador'],[200,'Video bailando',1],[240,'Las tres en la feria'],[170,'Su cara cuando ve un perro'],[280,'Video del cumple pasado',1],[210,'Foto con girasoles']];
-$('#mosaico').innerHTML=piezas.map(([h,t,v],i)=>`<div class="pieza${v?' video':''}" style="height:${h}px;background:linear-gradient(160deg,${paleta[(i+3)%8][0]},${paleta[(i+3)%8][1]})"><span>${esc(t)}</span></div>`).join('');
+const galFotos=[1,8,12,2,14,6,10,16,3,9,13,5,17,11,4,15,7,18,19].map(n=>`galeria/g${String(n).padStart(2,'0')}.jpg`);
+const galVideos=Array.from({length:5},(_,i)=>i+1);
+const etiquetas=['qué viaje','los cacorros','ajá','tal cual','te quiero','jajaja','modo hippie','sin filtro'];
+const items=[];let vi=0;galFotos.forEach((f,i)=>{items.push({f,i});if(i%4===2&&vi<galVideos.length)items.push({v:galVideos[vi++]})});while(vi<galVideos.length)items.push({v:galVideos[vi++]});
+const rot=i=>((i*37)%7-3)*.8;
+$('#mosaico').innerHTML=items.map((it,k)=>it.v?`<figure class="pieza" style="--rt:${rot(k)}deg;--ct:${-rot(k+2)}deg;margin-inline:0"><video src="galeria/video${it.v}.mp4" poster="galeria/video${it.v}.jpg" controls preload="none" playsinline></video><span class="etq">dale play</span></figure>`:`<figure class="pieza" style="--rt:${rot(k)}deg;--ct:${-rot(k+2)}deg;margin-inline:0"><button data-i="${it.i}" aria-label="Ampliar foto ${it.i+1}"><img src="${it.f}" alt="Foto ${it.i+1} con Sara" loading="lazy"></button>${k%3===0?`<span class="etq">${etiquetas[(k/3|0)%etiquetas.length]}</span>`:''}</figure>`).join('');
+let vis=0;const visor=$('#visor');
+const verFoto=i=>{vis=(i+galFotos.length)%galFotos.length;$('#v-img').src=galFotos[vis];$('#v-img').alt=`Foto ${vis+1} con Sara`};
+$('#mosaico').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;verFoto(+b.dataset.i);visor.classList.add('abierto');$('#v-cerrar').focus()});
+$('#v-cerrar').onclick=()=>visor.classList.remove('abierto');
+visor.addEventListener('click',e=>{if(e.target===visor)visor.classList.remove('abierto')});
+$('#v-ant').onclick=()=>verFoto(vis-1);$('#v-sig').onclick=()=>verFoto(vis+1);
+document.addEventListener('keydown',e=>{if(!visor.classList.contains('abierto'))return;if(e.key==='Escape')visor.classList.remove('abierto');if(e.key==='ArrowLeft')verFoto(vis-1);if(e.key==='ArrowRight')verFoto(vis+1)});
 
 const ico=(d,c)=>`<div class="ico" style="--c:${c}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2A1206" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg></div>`;
 const gustos=[
